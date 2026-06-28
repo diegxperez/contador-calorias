@@ -1,4 +1,8 @@
-export const CustomHeader = () => {
+interface Props {
+  onReset: () => void;
+}
+
+export const CustomHeader = ({ onReset }: Props) => {
   return (
     <header className="sticky top-0 z-50 w-full border-b border-slate-200/60 bg-white/70 backdrop-blur-xl">
       <div className="mx-auto flex w-full max-w-5xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
@@ -17,6 +21,7 @@ export const CustomHeader = () => {
 
         {/* Reset Button */}
         <button
+          onClick={onReset}
           type="button"
           aria-label="Borrar todos los datos registrados"
           className="flex items-center gap-2 rounded-xl bg-rose-500 px-5 py-2.5 text-sm font-semibold text-white shadow-md shadow-rose-500/20 transition-all duration-200 hover:bg-rose-600 focus-visible:ring-2 focus-visible:ring-rose-500 focus-visible:ring-offset-2 focus-visible:outline-none active:scale-95"

@@ -1,22 +1,38 @@
+import type { ChangeEvent, FormEvent } from "react";
+import type { DraftActivity } from "../interfaces/activity.interface";
 import { InputField } from "./ui/InputField";
 import { SelectField } from "./ui/SelectField";
+
+interface Props {
+  formState: DraftActivity;
+  onSubmit: (e: FormEvent<HTMLFormElement>) => void;
+  onChange: (e: ChangeEvent<HTMLInputElement | HTMLSelectElement>) => void;
+}
 
 const categoryOptions = [
   { value: "Comida", label: "Comida" },
   { value: "Ejercicio", label: "Ejercicio" },
 ];
 
-export const ActivityForm = () => {
+export const ActivityForm = ({ formState, onChange, onSubmit }: Props) => {
   return (
-    <form className="grid grid-cols-1 gap-6 md:grid-cols-2">
+    <form onSubmit={onSubmit} className="grid grid-cols-1 gap-6 md:grid-cols-2">
       {/* Categoría */}
-      <SelectField id="Category" label="Categoria" options={categoryOptions} />
+      <SelectField
+        id="category"
+        label="Categoria"
+        options={categoryOptions}
+        value={formState.category}
+        onChange={onChange}
+      />
 
       {/* Actividad */}
       <InputField
-        id="activity"
+        id="name"
         label="Actividad"
         placeholder="Ej. Manzana, Correr 30 min..."
+        value={formState.name}
+        onChange={onChange}
       />
 
       {/* Calorías */}
@@ -25,7 +41,9 @@ export const ActivityForm = () => {
           id="calorie"
           type="number"
           label="Calorias"
+          value={formState.calorie === 0 ? "" : formState.calorie}
           placeholder="0"
+          onChange={onChange}
           icon={
             <svg
               className="h-5 w-5"

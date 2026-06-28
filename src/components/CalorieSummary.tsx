@@ -1,7 +1,17 @@
 import { SectionHeader } from "./SectionHeader";
 import { SummaryCard } from "./ui/SummaryCard";
 
-export const CalorieSummary = () => {
+interface Props {
+  caloriesConsumed: number;
+  caloriesBurned: number;
+  calorieBalance: number;
+}
+
+export const CalorieSummary = ({
+  caloriesConsumed,
+  caloriesBurned,
+  calorieBalance,
+}: Props) => {
   return (
     <section
       aria-labelledby="summary-heading"
@@ -16,9 +26,21 @@ export const CalorieSummary = () => {
         />
 
         <div className="grid w-full grid-cols-1 gap-5 sm:grid-cols-3">
-          <SummaryCard detail="Consumido" amount={300} variant="blue" />
-          <SummaryCard detail="Quemados" amount={300} variant="rose" />
-          <SummaryCard detail="Restante" amount={300} variant="emerald" />
+          <SummaryCard
+            detail="Consumido"
+            amount={caloriesConsumed}
+            variant="blue"
+          />
+          <SummaryCard
+            detail="Quemados"
+            amount={caloriesBurned}
+            variant="rose"
+          />
+          <SummaryCard
+            detail="Restante"
+            amount={calorieBalance}
+            variant="emerald"
+          />
         </div>
       </div>
     </section>

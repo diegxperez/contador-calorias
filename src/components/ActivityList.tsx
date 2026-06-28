@@ -1,7 +1,18 @@
+import { useMemo } from "react";
+import type { Activity } from "../interfaces/activity.interface";
 import { ActivityItem } from "./ActivityItem";
 import { SectionHeader } from "./SectionHeader";
 
-export const ActivityList = () => {
+interface Props {
+  activities: Activity[];
+}
+
+export const ActivityList = ({ activities }: Props) => {
+  const reversedActivities = useMemo(
+    () => [...activities].reverse(),
+    [activities],
+  );
+
   return (
     <section
       aria-labelledby="activities-heading"
@@ -9,28 +20,25 @@ export const ActivityList = () => {
     >
       <div className="mx-auto w-full max-w-5xl">
         <SectionHeader
-          title="Actividades Registradas"
+          title={
+            activities.length <= 0
+              ? "Aun no hay actividades..."
+              : "Actividades Registradas"
+          }
           subTitle="Gestiona tus registros del dia"
         />
 
         {/* Activity List */}
         <div className="flex flex-col gap-6 pt-2">
           {/* Activity Item — Comida */}
-          <ActivityItem
-            category="ejercicio"
-            description="Planchas"
-            calorie={400}
-          />
-          <ActivityItem
-            category="ejercicio"
-            description="Planchas"
-            calorie={400}
-          />
-          <ActivityItem
-            category="ejercicio"
-            description="Planchas"
-            calorie={400}
-          />
+          {reversedActivities.map((item) => (
+            <ActivityItem
+              key={item.id}
+              category={item.category}
+              name={item.name}
+              calorie={item.calorie}
+            />
+          ))}
         </div>
       </div>
     </section>

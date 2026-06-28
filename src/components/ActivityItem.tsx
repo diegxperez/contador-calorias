@@ -1,29 +1,44 @@
+import type { Category } from "../interfaces/activity.interface";
+
 interface Props {
-  category: "comida" | "ejercicio";
-  description: string;
+  category: Category;
+  name: string;
   calorie: number;
 }
 
-export const ActivityItem = ({ category, description, calorie }: Props) => {
+const categoryStyles = {
+  Comida: {
+    badge: "border-amber-200 bg-amber-100 text-amber-800",
+    bar: "bg-amber-400",
+  },
+  Ejercicio: {
+    badge: "border-emerald-200 bg-emerald-100 text-emerald-800",
+    bar: "bg-emerald-400",
+  },
+};
+
+export const ActivityItem = ({ category, name, calorie }: Props) => {
+  const styles = categoryStyles[category];
+
   return (
     <article className="group relative rounded-2xl border border-slate-200/60 bg-white/80 shadow-md shadow-slate-200/30 backdrop-blur-sm transition-all duration-200 hover:shadow-lg hover:shadow-slate-200/40">
       {/* Floating Category Badge */}
-      <div className="absolute -top-3 left-6 rounded-full border border-amber-200 bg-amber-100 px-3 py-1 text-[10px] font-bold tracking-widest text-amber-800 uppercase shadow-sm">
+      <div
+        className={`absolute -top-3 left-6 rounded-full border px-3 py-1 text-[10px] font-bold tracking-widest uppercase shadow-sm ${styles.badge}`}
+      >
         {category}
       </div>
 
       {/* Category Indicator — left accent bar */}
       <div
-        className="absolute inset-y-0 left-0 w-1.5 rounded-l-2xl bg-amber-400"
+        className={`absolute inset-y-0 left-0 w-1.5 rounded-l-2xl ${styles.bar}`}
         aria-hidden="true"
       />
 
       <div className="flex items-center justify-between gap-4 pt-6 pr-5 pb-5 pl-8">
         {/* Left: Info */}
         <div className="flex flex-col">
-          <h3 className="text-lg font-semibold text-slate-800">
-            {description}
-          </h3>
+          <h3 className="text-lg font-semibold text-slate-800">{name}</h3>
           <p className="mt-0.5 text-sm text-slate-500">
             <span className="font-semibold text-slate-700 tabular-nums">
               {calorie}
