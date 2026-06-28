@@ -1,13 +1,19 @@
 import { useMemo } from "react";
-import type { Activity } from "../interfaces/activity.interface";
 import { ActivityItem } from "./ActivityItem";
 import { SectionHeader } from "./SectionHeader";
+import type { Activity } from "../interfaces/activity.interface";
 
 interface Props {
   activities: Activity[];
+  onEditActivity: (id: Activity["id"]) => void;
+  onDeleteActivity: (id: Activity["id"]) => void;
 }
 
-export const ActivityList = ({ activities }: Props) => {
+export const ActivityList = ({
+  activities,
+  onEditActivity,
+  onDeleteActivity,
+}: Props) => {
   const reversedActivities = useMemo(
     () => [...activities].reverse(),
     [activities],
@@ -34,9 +40,9 @@ export const ActivityList = ({ activities }: Props) => {
           {reversedActivities.map((item) => (
             <ActivityItem
               key={item.id}
-              category={item.category}
-              name={item.name}
-              calorie={item.calorie}
+              activity={item}
+              onEditActivity={onEditActivity}
+              onDeleteActivity={onDeleteActivity}
             />
           ))}
         </div>

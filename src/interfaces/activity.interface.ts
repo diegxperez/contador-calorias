@@ -4,7 +4,7 @@ export interface Activity {
   id: string;
   category: Category;
   name: string;
-  calorie: number;
+  calories: number;
 }
 
 export type DraftActivity = Omit<Activity, "id">;

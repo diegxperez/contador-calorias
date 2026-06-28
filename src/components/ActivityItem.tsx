@@ -1,9 +1,9 @@
-import type { Category } from "../interfaces/activity.interface";
+import type { Activity } from "../interfaces/activity.interface";
 
 interface Props {
-  category: Category;
-  name: string;
-  calorie: number;
+  activity: Activity;
+  onEditActivity: (id: Activity["id"]) => void;
+  onDeleteActivity: (id: Activity["id"]) => void;
 }
 
 const categoryStyles = {
@@ -17,7 +17,12 @@ const categoryStyles = {
   },
 };
 
-export const ActivityItem = ({ category, name, calorie }: Props) => {
+export const ActivityItem = ({
+  activity,
+  onEditActivity,
+  onDeleteActivity,
+}: Props) => {
+  const { id, name, calories, category } = activity;
   const styles = categoryStyles[category];
 
   return (
@@ -41,7 +46,7 @@ export const ActivityItem = ({ category, name, calorie }: Props) => {
           <h3 className="text-lg font-semibold text-slate-800">{name}</h3>
           <p className="mt-0.5 text-sm text-slate-500">
             <span className="font-semibold text-slate-700 tabular-nums">
-              {calorie}
+              {calories}
             </span>{" "}
             kcal
           </p>
@@ -50,6 +55,7 @@ export const ActivityItem = ({ category, name, calorie }: Props) => {
         {/* Right: Actions */}
         <div className="flex items-center gap-2">
           <button
+            onClick={() => onEditActivity(id)}
             type="button"
             aria-label="Editar registro de Manzana"
             className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-slate-100 px-3 text-sm font-medium text-slate-600 transition-all duration-200 hover:bg-blue-50 hover:text-blue-600 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none active:scale-95"
@@ -72,6 +78,7 @@ export const ActivityItem = ({ category, name, calorie }: Props) => {
           </button>
           <button
             type="button"
+            onClick={() => onDeleteActivity(id)}
             aria-label="Eliminar registro de Manzana"
             className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-slate-100 px-3 text-sm font-medium text-slate-600 transition-all duration-200 hover:bg-rose-50 hover:text-rose-600 focus-visible:ring-2 focus-visible:ring-rose-500 focus-visible:outline-none active:scale-95"
           >

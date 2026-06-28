@@ -23,6 +23,11 @@ export const InputField = ({
           id={id}
           name={id}
           type={type}
+          onWheel={(e) => {
+            if (type === "number") {
+              e.currentTarget.blur();
+            }
+          }}
           className={`w-full rounded-xl border border-slate-200 bg-slate-50/80 px-4 py-3 text-slate-700 placeholder-slate-400 transition-all duration-200 focus:border-blue-500 focus:bg-white focus:ring-4 focus:ring-blue-500/10 focus:outline-none ${icon ? "pl-12" : ""} ${type === "number" ? "[appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none" : ""}`}
           {...props}
         />
